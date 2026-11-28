@@ -1,0 +1,81 @@
+/* ============================================================
+   FANTASY ATLAS — DESIGN TOKENS
+   Dark academia / haunted magic aesthetic
+   ============================================================ */
+
+:root {
+  /* ---- Palette ---- */
+  --fa-bg-deepest: #100d09;
+  --fa-bg-charcoal: #1a1612;
+  --fa-bg-walnut: #26190f;
+  --fa-wood-dark: #2c1f14;
+  --fa-wood-mid: #3d2b1a;
+  --fa-wood-light: #52402c;
+  --fa-wood-grain: #5c4733;
+
+  --fa-parchment: #e8d5a3;
+  --fa-parchment-dim: #d9c491;
+  --fa-parchment-dark: #c4ab6e;
+  --fa-parchment-edge: #b09a5e;
+
+  --fa-brass: #b8962e;
+  --fa-brass-bright: #d4af37;
+  --fa-brass-deep: #8a6d20;
+  --fa-gold-glow: rgba(212, 175, 55, 0.4);
+
+  --fa-forest: #2d4a2d;
+  --fa-forest-bright: #3d6642;
+
+  --fa-oxblood: #6b1f1f;
+  --fa-oxblood-bright: #8a2a2a;
+
+  --fa-ivory: #e8d5b7;
+  --fa-ivory-dim: #c9b896;
+  --fa-ivory-faint: #a3967c;
+  --fa-umber: #3d2b1a;
+
+  --fa-candle: #ffb454;
+  --fa-candle-glow: rgba(255, 180, 84, 0.15);
+  --fa-candle-strong: rgba(255, 180, 84, 0.35);
+  --fa-magic-teal: #4ecdc4;
+
+  /* ---- Typography ---- */
+  --fa-font-display: 'Cormorant Garamond', 'Times New Roman', serif;
+  --fa-font-body: 'EB Garamond', Georgia, serif;
+
+  --fa-size-xxs: 0.65rem;
+  --fa-size-xs: 0.75rem;
+  --fa-size-sm: 0.875rem;
+  --fa-size-md: 1rem;
+  --fa-size-lg: 1.25rem;
+  --fa-size-xl: 1.75rem;
+  --fa-size-2xl: 2.25rem;
+  --fa-size-3xl: 3rem;
+  --fa-size-4xl: 4rem;
+  --fa-size-hero: clamp(3rem, 8vw, 6rem);
+
+  /* ---- Spacing ---- */
+  --fa-space-1: 0.25rem;
+  --fa-space-2: 0.5rem;
+  --fa-space-3: 0.75rem;
+  --fa-space-4: 1rem;
+  --fa-space-5: 1.5rem;
+  --fa-space-6: 2rem;
+  --fa-space-7: 3rem;
+  --fa-space-8: 4rem;
+  --fa-space-9: 6rem;
+
+  /* ---- Shadows / Glows ---- */
+  --fa-shadow-text: 0 2px 4px rgba(0, 0, 0, 0.8);
+  --fa-shadow-panel: 0 8px 32px rgba(0, 0, 0, 0.6);
+  --fa-shadow-deep: 0 16px 48px rgba(0, 0, 0, 0.8);
+  --fa-glow-brass: 0 0 20px rgba(212, 175, 55, 0.25), 0 0 60px rgba(212, 175, 55, 0.1);
+
+  /* ---- Transitions ---- */
+  --fa-timing-fast: 150ms;
+  --fa-timing-base: 300ms;
+  --fa-timing-slow: 600ms;
+  --fa-timing-slower: 900ms;
+  --fa-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --fa-ease-slow: cubic-bezier(0.4, 0, 0.2, 1);
+}

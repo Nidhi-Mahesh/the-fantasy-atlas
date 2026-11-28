@@ -1,0 +1,280 @@
+/* ============================================================
+   FANTASY ATLAS — GLOBAL STYLES
+   ============================================================ */
+
+@import './tokens.css';
+@import './textures.css';
+
+/* ---- Reset ---- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  font-family: var(--fa-font-body);
+  font-size: var(--fa-size-md);
+  color: var(--fa-ivory);
+  background-color: var(--fa-bg-deepest);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--fa-brass);
+  color: var(--fa-bg-deepest);
+}
+
+/* ---- Typography base ---- */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--fa-font-display);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--fa-ivory);
+}
+
+/* ---- Custom scrollbar (thin, dark) ---- */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--fa-bg-deepest);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--fa-wood-light);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--fa-brass-deep);
+}
+
+/* ---- Focus states ---- */
+:focus-visible {
+  outline: 2px solid var(--fa-brass);
+  outline-offset: 3px;
+}
+
+/* ---- Screen reader utility ---- */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---- Reduced motion ---- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ---- Common layout helpers ---- */
+.fa-screen {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---- Screen entrance animation ---- */
+@keyframes fa-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes fa-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fa-glow-pulse {
+  0%, 100% {
+    opacity: 0.6;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes fa-dust-drift {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(20px, -30px, 0);
+  }
+}
+
+/* ---- Candle flicker ---- */
+@keyframes fa-candle-flicker {
+  0%, 100% { opacity: 0.9; }
+  10% { opacity: 1; }
+  20% { opacity: 0.8; }
+  30% { opacity: 0.95; }
+  40% { opacity: 0.85; }
+  50% { opacity: 1; }
+  60% { opacity: 0.88; }
+  70% { opacity: 0.96; }
+  80% { opacity: 0.82; }
+  90% { opacity: 0.93; }
+}
+
+.fa-candle-flicker {
+  animation: fa-candle-flicker 4s ease-in-out infinite;
+}
+
+/* ---- Dust motes ---- */
+@keyframes fa-mote-drift {
+  0% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.6;
+  }
+  50% {
+    transform: translate3d(-15px, -100px, 0);
+    opacity: 0.4;
+  }
+  90% {
+    opacity: 0.1;
+  }
+  100% {
+    transform: translate3d(10px, -200px, 0);
+    opacity: 0;
+  }
+}
+
+/* ---- Text glow effect ---- */
+.fa-text-glow {
+  text-shadow: 0 0 8px rgba(212, 175, 55, 0.3), 0 2px 4px rgba(0, 0, 0, 0.9);
+}
+
+.fa-text-glow-strong {
+  text-shadow: 0 0 12px rgba(212, 175, 35, 0.5), 0 0 40px rgba(212, 175, 35, 0.2), 0 2px 4px rgba(0, 0, 0, 0.9);
+}
+
+/* ---- Vignette ---- */
+.fa-vignette::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse at center,
+    transparent 0%,
+    transparent 40%,
+    rgba(16, 13, 9, 0.3) 70%,
+    rgba(16, 13, 9, 0.85) 100%
+  );
+  z-index: 10;
+}
+
+/* ---- Grain overlay ---- */
+.fa-grain::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.06;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  z-index: 5;
+}
+
+/* ---- Responsive helpers ---- */
+.fa-container {
+  width: min(100% - 2rem, 1200px);
+  margin-inline: auto;
+}
+
+@media (max-width: 768px) {
+  :root {
+    --fa-size-4xl: 3rem;
+    --fa-size-3xl: 2.25rem;
+  }
+}
+
+/* ---- Buttons ---- */
+.fa-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--fa-space-2);
+  font-family: var(--fa-font-display);
+  font-size: var(--fa-size-md);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  padding: var(--fa-space-4) var(--fa-space-7);
+  border: 1px solid var(--fa-brass-deep);
+  border-radius: 2px;
+  background: linear-gradient(180deg, rgba(212, 175, 55, 0.12) 0%, rgba(138, 109, 32, 0.08) 100%);
+  color: var(--fa-brass-bright);
+  cursor: pointer;
+  transition: all var(--fa-timing-base) var(--fa-ease-out);
+  position: relative;
+}
+
+.fa-btn:hover {
+  background: linear-gradient(180deg, rgba(212, 175, 55, 0.22) 0%, rgba(138, 109, 32, 0.15) 100%);
+  box-shadow: var(--fa-glow-brass);
+  border-color: var(--fa-brass);
+}
+
+.fa-btn:active {
+  transform: translateY(1px);
+}
+
+/* ---- Ornamental divider ---- */
+.fa-ornament {
+  display: flex;
+  align-items: center;
+  gap: var(--fa-space-3);
+  width: 100%;
+}
+
+.fa-ornament::before,
+.fa-ornament::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--fa-brass-deep), transparent);
+}
+
+.fa-ornament span {
+  color: var(--fa-brass);
+  font-size: var(--fa-size-md);
+  letter-spacing: 0.3em;
+}

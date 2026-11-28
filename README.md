@@ -1,32 +1,24 @@
-# React + TypeScript + Vite
+# The Fantasy Atlas
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A browser-based deduction game built with Kiro IDE for Kiroween 2026. Enter a haunted archive, investigate six unlabeled fantasy maps, record clues in a field journal, and restore each realm by naming it.
 
-Currently, two official plugins are available:
+[Play The Fantasy Atlas](https://the-fantasy-atlas.vercel.app/)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Run locally
 
-## React Compiler
+Use Node.js 22.12 or newer and npm.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```sh
+npm ci
+npm run dev
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+Run the project's verification checks with `npm test`, `npm run lint`, and `npm run build`.
+
+## Kiro workflow
+
+The [core spec](.kiro/specs/fantasy-atlas-core) contains requirements, design, and implementation tasks. [Steering files](.kiro/steering) document product goals, technology choices, and repository structure. The [verification script](.kiro/hooks/pre-commit.sh) runs the tests, linter, and production build when invoked.
+
+## License and artwork
+
+Original project software and documentation are released under the [MIT License](LICENSE). Third-party dependencies and assets retain their respective terms. See the [artwork inventory](ARTWORK.md) for the scope of the code license and the map files used in the project.

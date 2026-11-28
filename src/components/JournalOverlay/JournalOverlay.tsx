@@ -393,6 +393,7 @@ export function JournalOverlay({ mapId, onClose }: JournalOverlayProps) {
                       key={tab}
                       onClick={() => !isDisabled && setActiveTab(tab)}
                       disabled={isDisabled}
+                      title={isDisabled ? 'Unlocks upon naming/restoring the realm or chronicling sites' : undefined}
                       style={{
                         fontFamily: "'Cormorant Garamond', serif",
                         fontSize: '0.82rem',

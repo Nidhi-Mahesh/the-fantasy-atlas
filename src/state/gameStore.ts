@@ -184,6 +184,7 @@ export const useGameStore = create<GameState>()(
             [mapId]: {
               ...state.mapProgress[mapId],
               state: 'restored',
+              journeysUnlocked: true,
             },
           },
         }));

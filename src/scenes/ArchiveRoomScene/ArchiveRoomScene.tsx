@@ -1,13 +1,28 @@
+import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useGameStore, useRestoredCount } from '../../state/gameStore';
 import { ALL_MAPS } from '../../data';
 import { ScrollItem } from './ScrollItem';
 import { SoundToggle } from '../../components/ui/SoundToggle';
 import { OrnamentalDivider } from '../../components/ui/OrnamentalDivider';
+import { ArchivistInstructionsModal, InstructionsButton } from '../../components/ArchivistInstructionsModal';
 
 export function ArchiveRoomScene() {
   const { mapProgress, openMap } = useGameStore();
   const restoredCount = useRestoredCount();
+  const [showInstructions, setShowInstructions] = useState(() => {
+    if (typeof window !== 'undefined') {
+      return !sessionStorage.getItem('fa_seen_instructions');
+    }
+    return true;
+  });
+
+  const handleCloseInstructions = () => {
+    if (typeof window !== 'undefined') {
+      sessionStorage.setItem('fa_seen_instructions', '1');
+    }
+    setShowInstructions(false);
+  };
 
   const handleScrollSelect = (mapId: string) => {
     openMap(mapId);
@@ -72,7 +87,18 @@ export function ArchiveRoomScene() {
       />
 
       {/* Top Controls */}
-      <div style={{ position: 'absolute', top: '1.25rem', right: '1.5rem', zIndex: 25 }}>
+      <div
+        style={{
+          position: 'absolute',
+          top: '1.25rem',
+          right: '1.5rem',
+          zIndex: 25,
+          display: 'flex',
+          alignItems: 'center',
+          gap: '0.6rem',
+        }}
+      >
+        <InstructionsButton onClick={() => setShowInstructions(true)} />
         <SoundToggle />
       </div>
 
@@ -331,9 +357,16 @@ export function ArchiveRoomScene() {
         >
           {restoredCount === 6
             ? '✦ Every forgotten realm has been recovered. The Archive is complete. ✦'
-            : 'Explore locations on each scroll, record clues into your journal, and name the realm to restore it.'}
+            : 'Inspect any scroll and name the realm to restore it at any time. Clues are optional.'}
         </motion.div>
       </div>
+
+      {/* Archivist Instructions Missive Modal */}
+      <AnimatePresence>
+        {showInstructions && (
+          <ArchivistInstructionsModal onClose={handleCloseInstructions} />
+        )}
+      </AnimatePresence>
     </motion.div>
   );
 }

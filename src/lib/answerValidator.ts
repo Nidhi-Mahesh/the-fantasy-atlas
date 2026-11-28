@@ -72,7 +72,7 @@ export function getAnswerFeedback(result: ValidationResult): {
     };
   }
   return {
-    message: 'The fragments do not yet form a complete picture. Reconsider the evidence and try again.',
+    message: 'That name does not match this realm. You can guess again anytime, or explore clues if you wish.',
     variant: 'incorrect',
   };
 }

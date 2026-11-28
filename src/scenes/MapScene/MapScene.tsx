@@ -12,6 +12,7 @@ import { JournalOverlay } from '../../components/JournalOverlay';
 import { BrassButton } from '../../components/ui/BrassButton';
 import { OrnamentalDivider } from '../../components/ui/OrnamentalDivider';
 import { SoundToggle } from '../../components/ui/SoundToggle';
+import { ArchivistInstructionsModal, InstructionsButton } from '../../components/ArchivistInstructionsModal';
 import { validateAnswer, getAnswerFeedback } from '../../lib/answerValidator';
 import { playRestoration } from '../../lib/audio';
 import { ScrollUnroll } from './ScrollUnroll';
@@ -34,6 +35,7 @@ export function MapScene({ mapId, onReturnToArchive }: MapSceneProps) {
   const [answerFeedback, setAnswerFeedback] = useState<{ message: string; variant: 'success' | 'incorrect' } | null>(null);
   const [, setIsRestored] = useState(false);
   const [showRestoredScreen, setShowRestoredScreen] = useState(false);
+  const [showInstructions, setShowInstructions] = useState(false);
 
   const progress = mapProgress[mapId];
   const chapter = chapters[mapId];
@@ -200,6 +202,7 @@ export function MapScene({ mapId, onReturnToArchive }: MapSceneProps) {
               <div style={{ display: 'flex', gap: '0.75rem', alignItems: 'center', flexWrap: 'wrap' }}>
                 {/* Progress Counter */}
                 <div
+                  title="Recording clues is optional — you can guess and restore the realm at any time!"
                   style={{
                     fontFamily: "'EB Garamond', serif",
                     fontSize: '0.85rem',
@@ -215,6 +218,9 @@ export function MapScene({ mapId, onReturnToArchive }: MapSceneProps) {
                   <strong style={{ color: allLocationsRecorded ? '#6db880' : '#d4af37' }}>
                     {journalledCount} / {totalLocations}
                   </strong>
+                  <span style={{ fontSize: '0.74rem', color: '#8a7550', marginLeft: '0.45rem', fontStyle: 'italic' }}>
+                    (optional)
+                  </span>
                 </div>
 
                 <BrassButton size="sm" variant="ghost" onClick={() => setJournalOpen(true)}>
@@ -225,6 +231,7 @@ export function MapScene({ mapId, onReturnToArchive }: MapSceneProps) {
                   ← Back to Archive
                 </BrassButton>
 
+                <InstructionsButton onClick={() => setShowInstructions(true)} />
                 <SoundToggle />
               </div>
             </div>
@@ -304,41 +311,62 @@ export function MapScene({ mapId, onReturnToArchive }: MapSceneProps) {
                   <div
                     style={{
                       display: 'flex',
-                      gap: '0.5rem',
-                      background: 'rgba(18, 14, 9, 0.88)',
-                      padding: '0.45rem',
-                      borderRadius: '4px',
-                      border: '1px solid rgba(184, 150, 46, 0.35)',
-                      boxShadow: '0 8px 24px rgba(0,0,0,0.6)',
-                      backdropFilter: 'blur(4px)',
+                      flexDirection: 'column',
+                      alignItems: 'center',
+                      gap: '0.35rem',
                     }}
                   >
-                    <input
-                      type="text"
-                      value={answerInput}
-                      onChange={(e) => setAnswerInput(e.target.value)}
-                      onKeyDown={(e) => e.key === 'Enter' && handleSubmitAnswer()}
-                      placeholder="Name this fantasy world..."
-                      aria-label="Name this fantasy world"
+                    <div
                       style={{
-                        flex: 1,
-                        padding: '0.55rem 0.85rem',
-                        fontFamily: "'EB Garamond', serif",
-                        fontSize: '0.95rem',
-                        color: '#f0e3cc',
-                        background: 'rgba(10, 8, 5, 0.8)',
-                        border: '1px solid rgba(184, 150, 46, 0.3)',
-                        borderRadius: '2px',
-                        outline: 'none',
-                      } as React.CSSProperties}
-                    />
-                    <BrassButton
-                      size="sm"
-                      onClick={handleSubmitAnswer}
-                      disabled={!answerInput.trim()}
+                        display: 'flex',
+                        gap: '0.5rem',
+                        background: 'rgba(18, 14, 9, 0.88)',
+                        padding: '0.45rem',
+                        borderRadius: '4px',
+                        border: '1px solid rgba(184, 150, 46, 0.35)',
+                        boxShadow: '0 8px 24px rgba(0,0,0,0.6)',
+                        backdropFilter: 'blur(4px)',
+                        width: '100%',
+                      }}
                     >
-                      Restore
-                    </BrassButton>
+                      <input
+                        type="text"
+                        value={answerInput}
+                        onChange={(e) => setAnswerInput(e.target.value)}
+                        onKeyDown={(e) => e.key === 'Enter' && handleSubmitAnswer()}
+                        placeholder="Name this fantasy world (guess anytime)..."
+                        aria-label="Name this fantasy world"
+                        style={{
+                          flex: 1,
+                          padding: '0.55rem 0.85rem',
+                          fontFamily: "'EB Garamond', serif",
+                          fontSize: '0.95rem',
+                          color: '#f0e3cc',
+                          background: 'rgba(10, 8, 5, 0.8)',
+                          border: '1px solid rgba(184, 150, 46, 0.3)',
+                          borderRadius: '2px',
+                          outline: 'none',
+                        } as React.CSSProperties}
+                      />
+                      <BrassButton
+                        size="sm"
+                        onClick={handleSubmitAnswer}
+                        disabled={!answerInput.trim()}
+                      >
+                        Restore
+                      </BrassButton>
+                    </div>
+                    <div
+                      style={{
+                        fontFamily: "'EB Garamond', serif",
+                        fontSize: '0.78rem',
+                        color: '#9e8965',
+                        fontStyle: 'italic',
+                        textShadow: '0 1px 4px rgba(0,0,0,0.8)',
+                      }}
+                    >
+                      Restore anytime — finding all clues is completely optional
+                    </div>
                   </div>
                 ) : (
                   <div
@@ -415,6 +443,15 @@ export function MapScene({ mapId, onReturnToArchive }: MapSceneProps) {
           <JournalOverlay
             mapId={mapId}
             onClose={() => setJournalOpen(false)}
+          />
+        )}
+      </AnimatePresence>
+
+      {/* ===== ARCHIVIST INSTRUCTIONS MODAL ===== */}
+      <AnimatePresence>
+        {showInstructions && (
+          <ArchivistInstructionsModal
+            onClose={() => setShowInstructions(false)}
           />
         )}
       </AnimatePresence>
@@ -506,7 +543,9 @@ export function MapScene({ mapId, onReturnToArchive }: MapSceneProps) {
                   marginBottom: '1.75rem',
                 }}
               >
-                {journalledCount} sites chronicled in your field journal.
+                {journalledCount === 0
+                  ? '✦ Deduced by keen intuition before gathering clues! ✦'
+                  : `${journalledCount} of ${totalLocations} sites chronicled in your field journal.`}
               </div>
 
               <div style={{ display: 'flex', gap: '1rem', justifyContent: 'center' }}>
